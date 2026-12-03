@@ -13,22 +13,28 @@ class Cartscreen extends StatelessWidget {
         backgroundColor:const Color.fromARGB(255, 222, 149, 185),
           title: Center(child: Text("Your Cart")),
       ),
+      
+    
       body: Consumer<Providerr>(builder: 
        (builder,provider,child){
         final n=provider.cartmodel?.data;
           if(n==null){
            provider.getallcartprovider();
                  }
+              
         return ListView.builder(
+          
           itemCount: provider.cartmodel?.data.length??0,
           itemBuilder: (context, index) {
             return Card(
               elevation: 5,
+              
                    child: ListTile(
                     leading: Image.network(
                       provider.cartmodel?.data[index]['image']??"",
                       fit: BoxFit.cover,
                     ),
+                    
                     title: Text(provider.cartmodel?.data[index]['name']??""),
                     subtitle: Text(provider.cartmodel?.data[index]['description']??""),
                        trailing:  Row(
